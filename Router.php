@@ -113,7 +113,7 @@ class Router
         $handler->url = $url;
         $handler->urlSubArgs = $url->getParts(0, $options->urlSubArgs);
         $handler->lang = $url->lang;
-        $action = $url->getPart($options->urlSubArgs);
+        $action = $url->getPart($options->urlSubArgs) ?? "";
         $args = $url->getParts($options->urlSubArgs + 1);
 
         $action = str_replace("-", "_", $action);
