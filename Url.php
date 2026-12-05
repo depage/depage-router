@@ -168,11 +168,19 @@ class Url
     /**
      * @brief getPart
      *
-     * @param mixed
-     * @return void
-     **/
+     * Returns the part at the given offset, or null when there is none. A
+     * negative offset counts from the end, so -1 is the last part.
+     *
+     * @param   int $offset
+     *
+     * @return  string|null
+     */
     public function getPart($offset)
     {
+        if ($offset < 0) {
+            $offset = count($this->parts) + $offset;
+        }
+
         return $this->parts[$offset] ?? null;
     }
     // }}}

@@ -92,6 +92,42 @@ class UrlTest extends TestCase
         $this->assertSame("c", $url->getPart(2));
         $this->assertNull($url->getPart(9));
     }
+    // {{{ testGetPartFromEnd()
+    /**
+     * @brief testGetPartFromEnd
+     *
+     * A negative offset counts from the end. Router::route() uses it as the
+     * default for urlSubArgs, so without it every request was routed to
+     * "index" because getPart(-1) returned null.
+     *
+     * @return  void
+     */
+    public function testGetPartFromEnd()
+    {
+        $url = \Depage\Router\Url::fromUrl("/a/b/c");
+
+        $this->assertSame("c", $url->getPart(-1));
+        $this->assertSame("b", $url->getPart(-2));
+        $this->assertSame("a", $url->getPart(-3));
+        $this->assertNull($url->getPart(-4));
+    }
+    // {{{ testGetPartFromEndEmpty()
+    /**
+     * @brief testGetPartFromEndEmpty
+     *
+     * An url that is only the base has one empty part, so its last part is
+     * the empty string rather than null.
+     *
+     * @return  void
+     */
+    public function testGetPartFromEndEmpty()
+    {
+        $url = \Depage\Router\Url::fromUrl("/");
+
+        $this->assertSame([""], $url->getParts());
+        $this->assertSame("", $url->getPart(-1));
+        $this->assertNull($url->getPart(-2));
+    }
     // }}}
     // {{{ testGetParts()
     public function testGetParts()
