@@ -133,7 +133,7 @@ class Router
             $response = $handler->notFound($action, $args);
         }
 
-        if (method_exists($response, 'sendHeaders')) {
+        if (is_object($response) && is_callable([$response, 'sendHeaders'])) {
             $response->sendHeaders();
         }
 
