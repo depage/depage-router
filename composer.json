@@ -15,7 +15,7 @@
 
     "require": {
         "php": " >= 5.3",
-        "depage/http": "dev-master"
+        "depage/http": "dev-main"
     },
     "require-dev": {
         "php-cs-fixer/shim": "^3.86",
